@@ -1,0 +1,8 @@
+### Test without header
+GET http://localhost:5168/api/assessments/results
+
+###
+
+### Test with header
+GET http://localhost:5168/api/assessments/results
+X-Training-User: Dagmawit
