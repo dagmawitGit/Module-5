@@ -1,8 +1,22 @@
 {
   "version": 2,
-  "dgSpecHash": "sTwoEIs27Xg=",
+  "dgSpecHash": "UwZvG13xCDQ=",
   "success": true,
   "projectFilePath": "C:\\Users\\lord\\Desktop\\Qiyas module-4\\TmsApi\\TmsApi.csproj",
-  "expectedPackageFiles": [],
-  "logs": []
+  "expectedPackageFiles": [
+    "C:\\Users\\lord\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.9\\microsoft.aspnetcore.openapi.10.0.9.nupkg.sha512",
+    "C:\\Users\\lord\\.nuget\\packages\\microsoft.openapi\\2.0.0\\microsoft.openapi.2.0.0.nupkg.sha512",
+    "C:\\Users\\lord\\.nuget\\packages\\scalar.aspnetcore\\2.16.11\\scalar.aspnetcore.2.16.11.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1900",
+      "level": "Warning",
+      "message": "Error occurred while getting package vulnerability data: Unable to load the service index for source https://api.nuget.org/v3/index.json.",
+      "projectPath": "C:\\Users\\lord\\Desktop\\Qiyas module-4\\TmsApi\\TmsApi.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\lord\\Desktop\\Qiyas module-4\\TmsApi\\TmsApi.csproj",
+      "targetGraphs": []
+    }
+  ]
 }

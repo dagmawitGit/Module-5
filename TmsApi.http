@@ -1,8 +1,8 @@
 ### Test without header
-GET http://localhost:5168/api/assessments/results
+GET http://localhost:5168/api/error/
 
 ###
 
 ### Test with header
-GET http://localhost:5168/api/assessments/results
+POST http://localhost:5168/api/enrollments 
 X-Training-User: Dagmawit
