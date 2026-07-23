@@ -62,4 +62,34 @@ public class ReportsController(TmsDbContext context) : ControllerBase
 
         return Ok(list);
     }
+     
+
+
+    [HttpGet("top-courses")]
+    public async Task<IActionResult> StudentsOrder( int page=1, CancellationToken ct=default){
+        const int pageSize=20;
+        var students=await context.Students
+               .OrderBy(s=>s.Name)
+               .Skip((page-1)*pageSize)
+               .Take(pageSize)
+               .ToListAsync(ct);
+
+               return Ok(students);
+    }
+
+
+    [HttpGet("Enrollments")]
+
+    public async Task<IActionResult> EnrollmentOrder(){
+       var enroll= await context.Enrollments.GroupBy(e=>e.Course.Title)
+       .Select(g=> new {
+        CourseTitle=g.Key,
+        studentCount=g.Count()
+       })
+       .OrderByDescending(x=>x.studentCount)
+       .Take(5)
+       .ToListAsync();
+
+       return Ok(enroll);
+    } 
 }

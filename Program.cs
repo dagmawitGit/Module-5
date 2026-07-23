@@ -16,6 +16,9 @@ options.UseNpgsql(builder.Configuration.GetConnectionString("TmsDatabase"))
 .LogTo(Console.WriteLine, LogLevel.Information) 
 .EnableSensitiveDataLogging());
 
+Console.WriteLine(
+    builder.Configuration.GetConnectionString("TmsDatabase"));
+
 builder.Services.AddScoped<IEnrollmentService, EnrollmentService>();
 
 builder.Services.AddControllers();

@@ -37,5 +37,8 @@ catch (Exception ex)
 Console.WriteLine($">>> EXCEPTION CAUGHT: {ex.Message}\n");
 return BadRequest(new { Message = ex.Message });
 }
+
 }
+
+
 }
