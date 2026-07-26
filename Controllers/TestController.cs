@@ -1,7 +1,9 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Linq;
 using TmsApi.Data;
+using TmsApi.Dtos;
 
 namespace TmsApi.Controllers;
 [ApiController]
@@ -40,5 +42,94 @@ return BadRequest(new { Message = ex.Message });
 
 }
 
+[HttpGet("report")]
+
+public  async Task<IActionResult> GetReport(){
+    var report=await context.Students
+    .AsNoTracking()
+        .Select(s=>new {
+            s.Name,
+            EnrollmentCount=s.Enrollments.Count
+
+        }).ToListAsync();
+        return Ok(report);
+}
+
+
+[HttpGet("student/{id}")]
+public async Task<IActionResult> GetStudent(int id)
+{
+    var student = await context.Students
+        .Where(s => s.Id == id)
+        .Select(s => new UpdateStudentDto
+        {
+            Name = s.Name,
+            GPA = s.GPA,
+            LastUpdated = EF.Property<DateTime>(s, "LastUpdated")
+        })
+        .FirstOrDefaultAsync();
+
+    if (student == null)
+        return NotFound();
+
+    return Ok(student);
+}
+
+
+[HttpPut("student/{id}")]
+public async Task<IActionResult> UpdateStudent(int id, UpdateStudentDto dto)
+{
+    var student = await context.Students
+        .FirstOrDefaultAsync(s => s.Id == id);
+
+    if (student == null)
+        return NotFound();
+
+    var currentLastUpdated = context.Entry(student)
+        .Property<DateTime>("LastUpdated")
+        .CurrentValue;
+
+    if (currentLastUpdated != dto.LastUpdated)
+    {
+        return Conflict("The student was already modified by another user.");
+    }
+
+    student.Name = dto.Name;
+    student.GPA = dto.GPA;
+
+    context.Entry(student)
+        .Property<DateTime>("LastUpdated")
+        .CurrentValue = DateTime.UtcNow;
+
+    await context.SaveChangesAsync();
+
+    return Ok(new
+    {
+        student.Id,
+        student.Name,
+        student.GPA,
+        LastUpdated = context.Entry(student)
+            .Property<DateTime>("LastUpdated")
+            .CurrentValue
+    });
+}
+[HttpPost("Archive")]
+
+public async  Task<IActionResult> ActiveStudents(){
+    var affectedRows= await context.Students.Where(s=>s.GPA<2.0m)
+    .ExecuteUpdateAsync(setters=> setters.SetProperty(s=>s.IsActive,false));
+
+    return Ok(new {
+        Message="students archived successfully.",
+        UpdatedRows= affectedRows
+    });
+}
+
+[HttpGet("students")]
+public async Task<IActionResult> GetStudents()
+{
+    var students = await context.Students.ToListAsync();
+    return Ok(students);
+}
 
 }

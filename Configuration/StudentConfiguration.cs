@@ -18,6 +18,9 @@ public class StudentConfiguration : IEntityTypeConfiguration<Student>{
                .HasPrecision(3,2);
 
         builder.HasIndex(s=>s. RegistrationNumber) 
-        .IsUnique();             
+        .IsUnique();
+        builder.Property<DateTime>("LastUpdated")
+         .IsConcurrencyToken();
+        
     }
 }
